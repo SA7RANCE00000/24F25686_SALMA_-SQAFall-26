@@ -1,0 +1,20 @@
+def evaluate_code_submission(test_cases, max_execution_time_ms):
+    total_score = 0.0
+    passed_cases = 0
+    i = 0
+    while i < len(test_cases):
+        test = test_cases[i]
+        if test['runtime_ms'] > max_execution_time_ms:
+            print("Execution Timeout Error")
+        else:
+            if test['actual_output'] == test['expected_output']:
+                total_score += test['weight']
+                passed_cases += 1
+            else:
+                print("Logic Flaw Detected")
+        i += 1
+    if passed_cases == len(test_cases) and len(test_cases) > 0:
+        status = "PASSED"
+    else:
+        status = "FAILED"
+    return total_score, status
